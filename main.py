@@ -6,6 +6,9 @@ from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.ui import apply_theme
 from app_model.users import get_user, login_user, register_user
+from app_model.records import ensure_records, get_all_records
+
+
 
 st.set_page_config(page_title="CoviData", layout="wide")
 apply_theme()
@@ -13,7 +16,10 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
-
+...
+conn = connect_database()
+ensure_records(conn)
+df = get_all_records(conn)
 SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?/"
 
 

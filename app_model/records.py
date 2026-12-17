@@ -1,5 +1,15 @@
 
 import pandas as pd
+from pathlib import Path
+CSV_FILE = Path(__file__).parent.parent / "DATA" / "raw.csv"
+
+
+def ensure_records(conn, csv_path=CSV_FILE):
+    """Build the records table from the CSV if it does not exist yet (for example on a fresh deploy)."""
+    cur = conn.cursor()
+    cur.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?", (TABLE,))
+    if cur.fetchone() is None and csv_path.exists():
+        load_csv(conn, csv_path)
 
 TABLE = "records"
 

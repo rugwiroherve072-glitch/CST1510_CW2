@@ -1,7 +1,7 @@
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import count_records, get_all_records, get_columns, search_records
+from app_model.records import count_records, ensure_records, get_all_records, get_columns, search_records
 from app_model.session import require_login
 from app_model.ui import apply_theme, page_header
 
@@ -12,6 +12,8 @@ require_login()
 
 st.title("Data")
 conn = connect_database()
+ensure_records(conn)
+
 
 try:
     df = get_all_records(conn)

@@ -2,9 +2,11 @@ import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
+from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record, ensure_records
 from app_model.session import require_login
 from app_model.ui import apply_theme, page_header
+
+
 
 apply_theme()
 
@@ -13,6 +15,7 @@ require_login()
 
 st.title("Manage the data")
 conn = connect_database()
+ensure_records(conn)
 
 df = get_all_records(conn)
 if df.empty:

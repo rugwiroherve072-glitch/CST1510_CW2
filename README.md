@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Live App](https://your-app.streamlit.app) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/your-username/your-repo/issues)
+[Live App](https://cst1510cw2-byg4vcxitl26ccn3jtnyqq.streamlit.app/) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/your-username/your-repo/issues)
 
 <img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
@@ -76,26 +76,26 @@ AI_API_KEY = "your-key-here"
 
 ```text
 CST1510_CW2/
-├── main.py              # Streamlit entry point (login / home)
+├── main.py                    # Streamlit entry point (login / home)
 ├── pages/
-│   ├── 1_Data.py        # Data dashboard and CRUD
-    ├── 2_Dashboard.py   #
-    ├── 3_Manage.py
-│   └── 4_Ask_AI.py    # AI chat assistant
+│   ├── 1_Data.py              # Browse, search and sort records
+│   ├── 2_Dashboard.py         # Metrics and charts
+│   ├── 3_Manage.py            # Add, edit and delete records
+│   └── 4_Ask_AI.py            # AI question page
 ├── app_model/
-│   ├── db.py            # Database connection
-│   ├── schema.py        # Table definitions
-│   ├── users.py         # User registration and login
-    ├── session.py       # 
-    ├── ui.py
-    ├── ai.py
-    ├── _init_.py
-│   └── records.py       # CRUD functions for records
-├── DATA/                # Raw data and SQLite file
-├── fetch_data.py        # Downloads data from the source
-├── load_data.py         # Cleans data and loads it into SQLite
+│   ├── db.py                  # Database connection
+│   ├── schema.py              # Table definitions
+│   ├── users.py               # Registration and login
+│   ├── records.py             # CRUD functions for records
+│   ├── session.py             # Login state helpers
+│   ├── ai.py                  # AI client and prompts
+│   └── ui.py                  # Shared styling
+├── DATA/                      # raw.csv (the database file is not committed)
+├── fetch_data.py              # Downloads data from the API
+├── load_data.py               # Loads the CSV into SQLite
+├── test_app.py                # pytest tests
 ├── .streamlit/
-│   └── secrets.toml     # API keys (not committed)
+│   └── secrets.toml.example   # Template for the API key
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -120,11 +120,11 @@ To deploy on **Streamlit Community Cloud**:
 
 ## Author
 
-**Your Name** · Student ID · [GitHub](https://github.com/your-username)
+**HABIMANA RUGWIRO HERVE** · M01151370 · [GitHub](https://github.com/rugwiroherve072-glitch/CST1510_CW2)
 Built for **CST1510**, Middlesex University.
 
 ## Acknowledgements
 
-- **Data:** *name and link to the data source*
+- **Data:** *COVID-19 country statistics from the [disease.sh Open Disease Data API](https://disease.sh/v3/covid-19/countries)*
 - **Libraries:** [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:** *state what you used it for, or "Not used"*
+- **Generative AI:** *i used to create my user interface and features of creating a strong password*
