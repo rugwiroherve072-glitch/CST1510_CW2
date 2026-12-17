@@ -1,130 +1,109 @@
-<div align="center">
+# CoviData
 
-# COVIDATA
+CoviData is a login-protected Streamlit app for exploring COVID-19 statistics by country. It loads data from the disease.sh countries API into a CSV file and SQLite database, then lets registered users search, filter, chart, add, edit, and delete records.
 
-**CoviData monitors COVID-19 cases, deaths and recoveries, allowing users to filter, search, delete and visualise data.**
+**Configured deployment:** [Open CoviData](https://cst1510cw2-byg4vcxitl26ccn3jtnyqq.streamlit.app/)
 
-[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
-
-[Live App](https://cst1510cw2-byg4vcxitl26ccn3jtnyqq.streamlit.app/) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/your-username/your-repo/issues)
-
-<img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
-
-</div>
-
----
-
-## About
-
-CoviData is a login-protected web app for exploring COVID-19 statistics by country. It is aimed at students and analysts 
-who want to compare cases, deaths, recoveries and tests across about 230 countries, chart the results and keep the records up to 
-date. The data comes from the disease.sh open API (https://disease.sh/v3/covid-19/countries), which is cleaned with pandas and 
-stored in a local SQLite database.
 ## Features
 
-- **Secure login** – registration and sign-in with bcrypt-hashed passwords
-- **SQLite database** – full CRUD using parameterised queries
-- **Data page** – filters, metrics and charts built with Streamlit
-- **AI chat page** – ask questions about the data using *(Groq)*
-- **External data** – fetched and loaded automatically from *(API / CSV / web)*
+- Register and log in with passwords stored as bcrypt hashes.
+- Browse and search country records, and view dashboard metrics and charts.
+- Create, update, and delete records in SQLite using parameterized SQL values.
+- Ask questions about a summary of the dataset using the optional AI page.
 
-## Tech Stack
+## Requirements
 
-| Area | Tools |
-|---|---|
-| Language | Python 3.11 |
-| Web app | Streamlit |
-| Database | SQLite |
-| Security | bcrypt, Streamlit secrets |
-| Data | pandas, requests |
-| AI | *Groq* |
+- Python 3.11 or later
+- Git
+- An AI API key only if you want to use the Ask AI page
 
-## Getting Started
-
-**Prerequisites:** Python 3.11+ and Git.
+## Install and run
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/rugwiroherve072-glitch/CST1510_CW2.git
+cd CST1510_CW2
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python fetch_data.py               # download the data
-python load_data.py                # load it into the database
+```
+
+Activate the virtual environment, then install the packages:
+
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+```bash
+# macOS or Linux
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Start the app:
+
+```bash
 streamlit run main.py
 ```
 
-### Configuration
+The repository includes `DATA/raw.csv`. On startup, the app initializes its SQLite database from that CSV when the records table is not present. To refresh the CSV from the disease.sh API and reload the database, run:
 
-API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
+```bash
+python fetch_data.py
+python load_data.py
+```
+
+The API fetch requires an internet connection. You can also run `python load_data.py` to import the existing CSV without fetching new data.
+
+## Optional AI setup
+
+The rest of the app works without an AI key. To enable Ask AI, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add your key:
 
 ```toml
 AI_API_KEY = "your-key-here"
 ```
 
-## Usage
+The app also reads `AI_API_KEY` from the environment. For Streamlit Community Cloud, add the same key under the app's **Settings → Secrets**. Never commit a real key; `.streamlit/secrets.toml` is ignored by Git.
 
-1. **Register** a new account and **log in**.
-2. Open the **Data** page to explore, filter and chart the data.
-3. Add, edit or delete records.
-4. Open the **Chat AI** page to ask questions about the data.
+## Tests
 
-<img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Chat AI page" width="400">
+Run the project tests with:
 
-## Project Structure
+```bash
+python -m pytest -q tests
+```
+
+The test suite covers registration and login, duplicate accounts, password hashing, record create/update/delete and search, rejecting unknown columns, AI summary generation, and AI responses with a fake client or without an API key. The AI tests do not make a network request.
+
+## Project structure
 
 ```text
 CST1510_CW2/
-├── main.py                    # Streamlit entry point (login / home)
-├── pages/
-│   ├── 1_Data.py              # Browse, search and sort records
-│   ├── 2_Dashboard.py         # Metrics and charts
-│   ├── 3_Manage.py            # Add, edit and delete records
-│   └── 4_Ask_AI.py            # AI question page
-├── app_model/
-│   ├── db.py                  # Database connection
-│   ├── schema.py              # Table definitions
-│   ├── users.py               # Registration and login
-│   ├── records.py             # CRUD functions for records
-│   ├── session.py             # Login state helpers
-│   ├── ai.py                  # AI client and prompts
-│   └── ui.py                  # Shared styling
-├── DATA/                      # raw.csv (the database file is not committed)
-├── fetch_data.py              # Downloads data from the API
-├── load_data.py               # Loads the CSV into SQLite
-├── test_app.py                # pytest tests
-├── .streamlit/
-│   └── secrets.toml.example   # Template for the API key
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── main.py                 # App entry point, registration, login and home page
+├── pages/                  # Data, dashboard, record management and AI pages
+├── app_model/              # Database, schema, authentication, records, AI and UI helpers
+├── DATA/raw.csv            # Country statistics used to initialize the database
+├── fetch_data.py           # Fetch and clean data from disease.sh
+├── load_data.py            # Load CSV records into SQLite
+├── tests/test_project.py   # Automated tests
+├── requirements.txt        # Python dependencies
+└── .streamlit/             # Example Streamlit secrets configuration
 ```
 
-## Security
+## Security notes
 
-- Passwords are hashed and salted with **bcrypt**; plain-text passwords are never stored.
-- All SQL uses **parameterised queries** to prevent SQL injection.
-- API keys are kept in `.streamlit/secrets.toml`, which is listed in `.gitignore`.
-- Protected pages check `st.session_state` and redirect logged-out users to the login page.
+- Passwords are hashed with bcrypt; the plain-text password is not saved in the users table.
+- SQL values use placeholders. Dynamic column names are checked against the table schema before use.
+- Data pages call a login guard before showing protected content.
+- Keep API keys in local Streamlit secrets or the deployment's secret settings, not in source code.
 
-## Deployment (optional)
+## Coursework materials
 
-To deploy on **Streamlit Community Cloud**:
+The coursework submission also requires a technical report and a 9–11 minute demonstration and code walkthrough video. These are submitted separately through Moodle; they are not included in this repository. The video must show your face and voice and explain the flow of your own code. If you used GenAI, acknowledge its contribution and make sure you can explain the code yourself.
 
-1. Push the repository to GitHub.
-2. Create a new app at [share.streamlit.io](https://share.streamlit.io) and select `main.py`.
-3. Paste the contents of `secrets.toml` under *Settings → Secrets*.
+## Data and acknowledgements
 
-*If you do not deploy, delete this section and the Live App link above.*
+Country statistics are sourced from the [disease.sh COVID-19 API](https://disease.sh/v3/covid-19/countries). The app uses Streamlit, pandas, SQLite, bcrypt, and the OpenAI-compatible Python client to connect to Groq for the optional AI feature.
 
 ## Author
 
-**HABIMANA RUGWIRO HERVE** · M01151370 · [GitHub](https://github.com/rugwiroherve072-glitch/CST1510_CW2)
-Built for **CST1510**, Middlesex University.
-
-## Acknowledgements
-
-- **Data:** *COVID-19 country statistics from the [disease.sh Open Disease Data API](https://disease.sh/v3/covid-19/countries)*
-- **Libraries:** [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:** *i used to create my user interface and features of creating a strong password*
+Habimana Rugwiro Herve · [GitHub repository](https://github.com/rugwiroherve072-glitch/CST1510_CW2)
