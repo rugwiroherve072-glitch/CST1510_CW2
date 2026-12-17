@@ -16,8 +16,7 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
-...
-conn = connect_database()
+
 ensure_records(conn)
 df = get_all_records(conn)
 SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?/"
