@@ -15,6 +15,7 @@ def make_db(tmp_path):
 
 
 def make_records(tmp_path):
+    """A database with a few rows of data for testing."""
     conn = make_db(tmp_path)
     pd.DataFrame({"name": ["a", "b"], "score": [1.0, 2.0]}).to_sql("records", conn, index=False)
     return conn
@@ -23,24 +24,28 @@ def make_records(tmp_path):
 # ---- users ---------------------------------------------------------------------
 
 def test_register_then_login(tmp_path):
+    """A user can register and then log in."""
     conn = make_db(tmp_path)
     assert register_user(conn, "anna", "longenough1")[0] is True
     assert login_user(conn, "anna", "longenough1")[0] is True
 
 
 def test_wrong_password_is_refused(tmp_path):
+    """A user cannot log in with the wrong password."""
     conn = make_db(tmp_path)
     register_user(conn, "anna", "longenough1")
     assert login_user(conn, "anna", "not-the-password")[0] is False
 
 
 def test_duplicate_username_is_refused(tmp_path):
+    """A user cannot register with a username that is already taken."""
     conn = make_db(tmp_path)
     register_user(conn, "anna", "longenough1")
     assert register_user(conn, "ANNA", "longenough1")[0] is False
 
 
 def test_password_is_not_stored_as_plain_text(tmp_path):
+    """The password is hashed, not stored in plain text."""
     conn = make_db(tmp_path)
     register_user(conn, "anna", "longenough1")
     assert "longenough1" not in get_user(conn, "anna")[2]
@@ -49,6 +54,7 @@ def test_password_is_not_stored_as_plain_text(tmp_path):
 # ---- data ----------------------------------------------------------------------
 
 def test_add_update_delete(tmp_path):
+    """Add a row, update it, then delete it."""
     conn = make_records(tmp_path)
     add_record(conn, {"name": "c", "score": 3.0})
     assert count_records(conn) == 3
@@ -59,11 +65,13 @@ def test_add_update_delete(tmp_path):
 
 
 def test_search_finds_a_known_row(tmp_path):
+    """Searching for a known value returns the expected row."""
     conn = make_records(tmp_path)
     assert len(search_records(conn, "name", "a")) == 1
 
 
 def test_unknown_column_is_blocked(tmp_path):
+    """Searching for a column that does not exist raises an error."""
     conn = make_records(tmp_path)
     try:
         search_records(conn, "score; DROP TABLE records", "x")

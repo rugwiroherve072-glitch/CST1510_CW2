@@ -3,6 +3,9 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.records import count_records, get_all_records, get_columns, search_records
 from app_model.session import require_login
+from app_model.ui import apply_theme, page_header
+
+apply_theme()
 
 st.set_page_config(page_title="Data", layout="wide")
 require_login()
